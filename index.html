@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 کریسمس مبارک 🎄</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+
+  #intro {
+    position: fixed; inset: 0; background: #000;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; transition: opacity 1s ease;
+  }
+  #intro.hidden { opacity: 0; pointer-events: none; }
+  #intro video { width: 100%; height: 100%; object-fit: contain; }
+  #unmuteBtn {
+    position: absolute; bottom: 30px; right: 30px;
+    padding: 12px 25px; background: rgba(255, 255, 255, 0.15);
+    color: #fff; border: 2px solid #fff; border-radius: 30px;
+    cursor: pointer; font-family: 'Vazirmatn', Tahoma; font-size: 16px;
+    backdrop-filter: blur(10px); transition: all 0.3s; z-index: 110;
+  }
+  #unmuteBtn:hover { background: rgba(255, 255, 255, 0.3); transform: scale(1.05); }
+
+  #main {
+    position: fixed; inset: 0; z-index: 10;
+    display: none; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  #main.active { display: flex; }
+  
+  #main::before {
+    content: ""; position: absolute; inset: -30px;
+    background: url('./m3.png') center center / cover no-repeat;
+    filter: blur(15px) brightness(0.5);
+    z-index: 0;
+  }
+  
+  #mainBgImg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; z-index: 1; opacity: 0.75;
+  }
+  
+  #main::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0, 30, 60, 0.5), rgba(0, 60, 30, 0.5));
+    z-index: 2;
+  }
+
+  #content {
+    position: relative; z-index: 10;
+    text-align: center; color: #fff;
+    width: 100%; padding: 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 100%;
+  }
+
+  #title {
+    font-family: 'B Titr', Tahoma, sans-serif;
+    font-size: clamp(36px, 8vw, 100px);
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 
+      0 0 20px rgba(255, 255, 255, 0.9),
+      0 0 40px rgba(255, 200, 0, 0.7),
+      0 0 60px rgba(255, 100, 100, 0.5);
+    animation: titleGlow 3s ease-in-out infinite alternate;
+    margin-bottom: 20px;
+    direction: ltr;
+    letter-spacing: 3px;
+  }
+  @keyframes titleGlow {
+    0% { 
+      text-shadow: 
+        0 0 20px rgba(255, 255, 255, 0.7),
+        0 0 40px rgba(255, 200, 0, 0.4);
+      transform: scale(1);
+    }
+    100% { 
+      text-shadow: 
+        0 0 30px rgba(255, 255, 255, 1),
+        0 0 60px rgba(255, 200, 0, 0.8),
+        0 0 90px rgba(255, 100, 100, 0.6);
+      transform: scale(1.02);
+    }
+  }
+
+  #subtitle {
+    font-size: clamp(18px, 3vw, 32px);
+    color: #ffd700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+    margin-bottom: 30px;
+    animation: subtitlePulse 2s ease-in-out infinite;
+  }
+  @keyframes subtitlePulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+  }
+
+  #lights {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 60px; z-index: 20;
+    display: flex; justify-content: space-around; align-items: flex-start;
+    pointer-events: none;
+  }
+  .light {
+    width: 15px; height: 25px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: relative;
+    margin-top: -5px;
+    animation: lightBlink 1.5s infinite;
+  }
+  .light::before {
+    content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    width: 2px; height: 10px; background: #333;
+  }
+  .light:nth-child(odd) { background: #ff3333; box-shadow: 0 0 15px #ff3333, 0 0 30px #ff3333; animation-delay: 0s; }
+  .light:nth-child(even) { background: #00ff44; box-shadow: 0 0 15px #00ff44, 0 0 30px #00ff44; animation-delay: 0.5s; }
+  .light:nth-child(3n) { background: #ffd700; box-shadow: 0 0 15px #ffd700, 0 0 30px #ffd700; animation-delay: 1s; }
+  @keyframes lightBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  #tree {
+    position: fixed; bottom: 20px; left: 30px;
+    font-size: 100px; z-index: 15;
+    cursor: pointer; user-select: none;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.8));
+    animation: treeSway 3s ease-in-out infinite;
+    transition: transform 0.3s;
+  }
+  #tree:hover { transform: scale(1.15) rotate(5deg); }
+  @keyframes treeSway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  #santa {
+    position: fixed; bottom: 20px; right: 30px;
+    font-size: 100px; z-index: 15;
+    cursor: pointer; user-select: none;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.8));
+    animation: santaBounce 2s ease-in-out infinite;
+    transition: transform 0.3s;
+  }
+  #santa:hover { transform: scale(1.15); }
+  @keyframes santaBounce {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+  }
+
+  .snowflake {
+    position: fixed; top: -10px;
+    color: #fff; font-size: 20px;
+    pointer-events: none; z-index: 5;
+    animation: fall linear infinite;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0.3; }
+  }
+
+  #buttons {
+    display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;
+    margin-top: 20px;
+  }
+  .btn {
+    padding: 15px 30px; font-size: 18px; font-family: 'Vazirmatn', Tahoma; font-weight: bold;
+    color: #fff; background: linear-gradient(135deg, #c0392b, #e74c3c);
+    border: 2px solid #fff; border-radius: 50px; cursor: pointer;
+    box-shadow: 0 0 20px rgba(231, 76, 60, 0.7);
+    transition: all 0.3s;
+  }
+  .btn:hover { transform: scale(1.08); box-shadow: 0 0 40px rgba(231, 76, 60, 1); }
+  .btn.green { background: linear-gradient(135deg, #27ae60, #2ecc71); box-shadow: 0 0 20px rgba(46, 204, 113, 0.7); }
+  .btn.green:hover { box-shadow: 0 0 40px rgba(46, 204, 113, 1); }
+  .btn.gold { background: linear-gradient(135deg, #d4af37, #ffd700); color: #333; box-shadow: 0 0 20px rgba(255, 215, 0, 0.7); }
+  .btn.gold:hover { box-shadow: 0 0 40px rgba(255, 215, 0, 1); }
+  .btn.blue { background: linear-gradient(135deg, #2980b9, #3498db); box-shadow: 0 0 20px rgba(52, 152, 219, 0.7); }
+  .btn.blue:hover { box-shadow: 0 0 40px rgba(52, 152, 219, 1); }
+  .btn.purple { background: linear-gradient(135deg, #8e44ad, #9b59b6); box-shadow: 0 0 20px rgba(155, 89, 182, 0.7); }
+  .btn.purple:hover { box-shadow: 0 0 40px rgba(155, 89, 182, 1); }
+
+  #musicControl {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 215, 0, 0.5); border-radius: 30px;
+    padding: 8px 15px; z-index: 25;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+  }
+  #musicControl button {
+    background: #ffd700; color: #333; border: none;
+    width: 40px; height: 40px; border-radius: 50%;
+    cursor: pointer; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  #musicControl button:hover { background: #ffed4e; transform: scale(1.1); }
+  #trackName {
+    color: #fff; font-size: 14px; font-weight: bold;
+    min-width: 80px; text-align: center;
+    font-family: 'Vazirmatn', Tahoma;
+  }
+
+  #cardModal {
+    position: fixed; inset: 0; z-index: 150;
+    background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  #cardModal.active { display: flex; }
+  #cardContent {
+    background: linear-gradient(135deg, #fff0f5, #ffe4e1); color: #333;
+    border-radius: 20px; padding: 40px; max-width: 500px; width: 90%;
+    text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+    border: 5px double #c0392b; position: relative;
+  }
+  #cardContent h2 {
+    font-family: 'B Titr', Tahoma; color: #c0392b;
+    font-size: 36px; margin-bottom: 20px;
+  }
+  #cardContent p {
+    font-size: 20px; line-height: 2; margin-bottom: 30px; color: #444;
+  }
+  #cardContent .signature {
+    font-family: 'B Titr', Tahoma; font-size: 22px;
+    color: #27ae60; margin-top: 20px;
+  }
+  #closeCardBtn {
+    position: absolute; top: 10px; left: 10px;
+    background: transparent; border: none; font-size: 24px;
+    cursor: pointer; color: #c0392b;
+  }
+  #cardModal .btn { margin-top: 15px; }
+
+  #santaModal {
+    position: fixed; inset: 0; z-index: 150;
+    background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  #santaModal.active { display: flex; }
+  #santaContent {
+    background: linear-gradient(135deg, #1a1a2e, #16213e); color: #fff;
+    border-radius: 20px; padding: 40px; max-width: 500px; width: 90%;
+    text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+    border: 3px solid #ffd700;
+  }
+  #santaContent h3 {
+    font-family: 'B Titr', Tahoma; color: #ffd700;
+    font-size: 32px; margin-bottom: 20px;
+  }
+  #santaContent p {
+    font-size: 20px; line-height: 2; margin-bottom: 25px;
+  }
+  #santaContent button {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    color: #fff; border: none; padding: 12px 30px;
+    border-radius: 25px; font-size: 18px; cursor: pointer;
+    font-family: 'Vazirmatn', Tahoma;
+  }
+
+  #wishModal {
+    position: fixed; inset: 0; z-index: 150;
+    background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  #wishModal.active { display: flex; }
+  #wishContent {
+    background: linear-gradient(135deg, #1a1a2e, #2d1b3d); color: #fff;
+    border-radius: 20px; padding: 30px; max-width: 600px; width: 95%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+    border: 3px solid #ffd700; position: relative;
+    max-height: 85vh; overflow-y: auto;
+  }
+  #wishContent h3 {
+    font-family: 'B Titr', Tahoma; color: #ffd700;
+    font-size: 32px; margin-bottom: 25px; text-align: center;
+  }
+  #closeWishBtn {
+    position: absolute; top: 10px; left: 10px;
+    background: transparent; border: none; font-size: 24px;
+    cursor: pointer; color: #ffd700;
+  }
+  #wishInput {
+    width: 100%; padding: 15px; font-size: 18px;
+    font-family: 'Vazirmatn', Tahoma; color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #ffd700; border-radius: 15px;
+    resize: vertical; min-height: 80px;
+    margin-bottom: 15px;
+  }
+  #wishInput::placeholder { color: rgba(255, 255, 255, 0.5); }
+  #wishInput:focus { outline: none; border-color: #fff; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+  #addWishBtn {
+    width: 100%; padding: 12px; font-size: 18px; font-weight: bold;
+    font-family: 'Vazirmatn', Tahoma; color: #333;
+    background: linear-gradient(135deg, #ffd700, #ffaa00);
+    border: none; border-radius: 15px; cursor: pointer;
+    transition: all 0.3s; margin-bottom: 25px;
+  }
+  #addWishBtn:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(255, 215, 0, 0.8); }
+  #wishList { display: flex; flex-direction: column; gap: 12px; }
+  .wish-item {
+    background: rgba(255, 215, 0, 0.1);
+    border-right: 4px solid #ffd700;
+    border-radius: 12px; padding: 15px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 15px; animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  .wish-item .wish-text { flex: 1; font-size: 17px; line-height: 1.7; color: #fff; word-wrap: break-word; }
+  .wish-item .delete-wish { background: transparent; border: none; color: #e74c3c; font-size: 22px; cursor: pointer; padding: 5px; transition: all 0.2s; }
+  .wish-item .delete-wish:hover { transform: scale(1.3); }
+  #noWishes { text-align: center; color: #999; font-size: 16px; padding: 20px; font-style: italic; }
+
+  #worldModal {
+    position: fixed; inset: 0; z-index: 150;
+    background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  #worldModal.active { display: flex; }
+  #worldContent {
+    background: linear-gradient(135deg, #1a1a2e, #16213e); color: #fff;
+    border-radius: 20px; padding: 30px; max-width: 700px; width: 95%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+    border: 3px solid #3498db; position: relative;
+    text-align: center;
+  }
+  #worldContent h3 {
+    font-family: 'B Titr', Tahoma; color: #3498db;
+    font-size: 28px; margin-bottom: 20px;
+  }
+  #closeWorldBtn {
+    position: absolute; top: 10px; left: 10px;
+    background: transparent; border: none; font-size: 24px;
+    cursor: pointer; color: #3498db;
+  }
+  #worldContent p {
+    font-size: 18px; line-height: 2; margin-bottom: 25px;
+    color: #ddd;
+  }
+  #openWebcamBtn {
+    display: inline-block; padding: 15px 40px;
+    font-size: 20px; font-weight: bold; font-family: 'Vazirmatn', Tahoma;
+    color: #fff; background: linear-gradient(135deg, #2980b9, #3498db);
+    border: 2px solid #fff; border-radius: 50px;
+    text-decoration: none; cursor: pointer;
+    box-shadow: 0 0 20px rgba(52, 152, 219, 0.7);
+    transition: all 0.3s;
+  }
+  #openWebcamBtn:hover { transform: scale(1.08); box-shadow: 0 0 40px rgba(52, 152, 219, 1); }
+  #worldNote {
+    text-align: center; color: #aaa; font-size: 14px;
+    margin-top: 20px; line-height: 1.8;
+  }
+
+  #gamesPage {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px);
+    display: none; flex-direction: column; align-items: center;
+    padding: 80px 20px 20px;
+  }
+  #gamesPage.active { display: flex; }
+  #gamesPage h2 {
+    font-family: 'B Titr', Tahoma; color: #ffd700;
+    font-size: 36px; margin-bottom: 30px; text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  }
+  #closeGamesBtn {
+    position: absolute; top: 20px; left: 20px;
+    background: transparent; border: none; font-size: 24px;
+    cursor: pointer; color: #ffd700;
+  }
+  #gamesMenu {
+    display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 400px;
+  }
+  .game-btn {
+    padding: 18px 30px; font-size: 20px; font-weight: bold;
+    font-family: 'Vazirmatn', Tahoma; color: #fff;
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    border: 2px solid #fff; border-radius: 50px;
+    cursor: pointer; transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(231, 76, 60, 0.6);
+  }
+  .game-btn:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(231, 76, 60, 1); }
+  .game-btn.green { background: linear-gradient(135deg, #27ae60, #2ecc71); box-shadow: 0 0 20px rgba(46, 204, 113, 0.6); }
+  .game-btn.green:hover { box-shadow: 0 0 40px rgba(46, 204, 113, 1); }
+
+  #gameContainer {
+    position: fixed; inset: 0; z-index: 85;
+    display: none; flex-direction: column;
+    background: rgba(0, 0, 0, 0.95);
+  }
+  #gameContainer.active { display: flex; }
+  #gameHeader {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 30px; background: rgba(0, 0, 0, 0.7); z-index: 10;
+    border-bottom: 1px solid #ffd700;
+  }
+  #gameHeader h3 {
+    font-family: 'B Titr', Tahoma; font-size: 24px; color: #ffd700;
+  }
+  #gameScore, #gameLives {
+    font-size: 20px; font-weight: bold; color: #fff;
+  }
+  #backToGamesBtn {
+    background: #ffd700; color: #333; border: none;
+    border-radius: 10px; padding: 8px 18px;
+    font-size: 16px; font-weight: bold; cursor: pointer;
+  }
+  #canvasContainer {
+    flex: 1; position: relative; overflow: hidden;
+    display: none;
+  }
+  #gameCanvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    cursor: crosshair;
+  }
+  #gameOverlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(0, 0, 0, 0.85); z-index: 20; padding: 20px;
+  }
+  #gameOverlay.hidden { display: none; }
+  #gameOverlay h4 {
+    font-size: 32px; color: #fff; margin-bottom: 20px;
+    font-family: 'B Titr', Tahoma; text-shadow: 0 0 20px #ffd700;
+  }
+  #gameOverlay .result-stats {
+    font-size: 18px; line-height: 2; color: #fff;
+    margin-bottom: 25px; text-align: center;
+  }
+  #gameOverlay .result-stats .stat-row {
+    display: flex; justify-content: space-between; gap: 20px; padding: 5px 0;
+  }
+  #gameOverlay .result-stats .stat-row .label { color: #ccc; }
+  #gameOverlay .result-stats .stat-row .value { color: #ffd700; font-weight: bold; }
+  #gameOverlay .result-stats .stat-row .value.bad { color: #e74c3c; }
+  #gameOverlay .result-stats .stat-row .value.good { color: #2ecc71; }
+  #gameOverlay button {
+    background: #ffd700; color: #333; border: none;
+    border-radius: 25px; padding: 12px 30px;
+    font-size: 18px; font-weight: bold; cursor: pointer;
+  }
+
+  #memoryBoard {
+    flex: 1; display: none;
+    grid-template-columns: repeat(4, 1fr); gap: 15px;
+    max-width: 600px; width: 90%; padding: 20px;
+    margin: 0 auto; align-content: center;
+  }
+  #memoryBoard.active { display: grid; }
+  .memory-card {
+    aspect-ratio: 1 / 1; background: #2d1b3d;
+    border: 2px solid #ffd700; border-radius: 15px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; cursor: pointer; transition: all 0.4s;
+  }
+  .memory-card .front { display: none; }
+  .memory-card.flipped .front { display: block; }
+  .memory-card.flipped .back { display: none; }
+  .memory-card.flipped { background: #ffe4e1; border-color: #fff; }
+  .memory-card.matched {
+    background: #27ae60; border-color: #fff;
+    opacity: 0.7; pointer-events: none;
+  }
+
+  #footer {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    color: #ffd700; font-size: 15px; z-index: 15;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    #tree, #santa { font-size: 70px; bottom: 15px; }
+    #tree { left: 15px; }
+    #santa { right: 15px; }
+    #title { font-size: clamp(30px, 10vw, 60px); }
+    #subtitle { font-size: 18px; }
+    .btn { padding: 12px 20px; font-size: 16px; }
+    #unmuteBtn { bottom: 15px; right: 15px; padding: 8px 15px; font-size: 14px; }
+    #musicControl { bottom: 80px; padding: 6px 10px; }
+    #musicControl button { width: 35px; height: 35px; font-size: 16px; }
+    #trackName { font-size: 12px; min-width: 60px; }
+    #wishContent { padding: 20px; }
+    #wishContent h3 { font-size: 24px; }
+    .wish-item .wish-text { font-size: 15px; }
+    #worldContent { padding: 20px; }
+    #openWebcamBtn { font-size: 16px; padding: 12px 25px; }
+    #memoryBoard { gap: 10px; padding: 10px; }
+    .memory-card { font-size: 30px; }
+    #gameHeader h3 { font-size: 18px; }
+    #gameScore, #gameLives { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <video id="introVideo" muted playsinline autoplay>
+    <source src="./m2.mp4" type="video/mp4">
+  </video>
+  <button id="unmuteBtn">🔊 روشن کردن صدا</button>
+</div>
+
+<div id="main">
+  <img id="mainBgImg" src="./m3.png" alt="Christmas">
+  
+  <div id="content">
+    <div id="title">Merry Christmas</div>
+    <div id="subtitle">🎄 کریسمس مبارک 🎄</div>
+    
+    <div id="buttons">
+      <button class="btn" id="cardBtn">🎴 کارت تبریک</button>
+      <button class="btn gold" id="wishBtn">⭐ آرزو کن</button>
+      <button class="btn green" id="wishListBtn">📝 آرزوهای من</button>
+      <button class="btn blue" id="worldBtn">🌍 کریسمس سراسر جهان</button>
+      <button class="btn purple" id="gamesBtn">🎮 بازی‌ها</button>
+    </div>
+  </div>
+</div>
+
+<div id="lights"></div>
+<div id="tree" title="درخت کریسمس">🎄</div>
+<div id="santa" title="بابا نوئل">🎅</div>
+
+<div id="musicControl">
+  <button id="prevBtn" title="آهنگ قبلی">⏮</button>
+  <button id="playPauseBtn" title="پخش/توقف">⏸</button>
+  <button id="nextBtn" title="آهنگ بعدی">⏭</button>
+  <div id="trackName">آهنگ ۱</div>
+</div>
+
+<div id="gamesPage">
+  <button id="closeGamesBtn">✖</button>
+  <h2>🎮 بازی‌های کریسمس</h2>
+  <div id="gamesMenu">
+    <button class="game-btn" id="startGiftGame">🎁 جمع کردن هدیه‌ها (۳۰ ثانیه)</button>
+    <button class="game-btn green" id="startMemoryGame">🧠 حافظه‌ی کریسمس</button>
+  </div>
+</div>
+
+<div id="gameContainer">
+  <div id="gameHeader">
+    <button id="backToGamesBtn">⬅ بازگشت</button>
+    <h3 id="gameTitle">بازی</h3>
+    <div style="display:flex; gap: 20px;">
+      <div id="gameScore">امتیاز: 0</div>
+      <div id="gameLives">⏱️ 30</div>
+    </div>
+  </div>
+  
+  <div id="canvasContainer">
+    <canvas id="gameCanvas"></canvas>
+    <div id="gameOverlay" class="hidden">
+      <h4 id="gameOverText">زمان تموم شد!</h4>
+      <div class="result-stats" id="resultStats"></div>
+      <button id="restartGameBtn">دوباره بازی کن</button>
+    </div>
+  </div>
+  
+  <div id="memoryBoard"></div>
+</div>
+
+<div id="cardModal">
+  <div id="cardContent">
+    <button id="closeCardBtn">✖</button>
+    <h2 id="cardTitle">🎄 کریسمس مبارک 🎄</h2>
+    <p id="cardText"></p>
+    <div class="signature">🎅 با آرزوی بهترین‌ها 🎄</div>
+    <button class="btn" id="saveCardBtn">📸 ذخیره عکس</button>
+  </div>
+</div>
+
+<div id="santaModal">
+  <div id="santaContent">
+    <h3>🎅 پیام بابا نوئل</h3>
+    <p id="santaText"></p>
+    <button id="closeSantaBtn">بستن</button>
+  </div>
+</div>
+
+<div id="wishModal">
+  <div id="wishContent">
+    <button id="closeWishBtn">✖</button>
+    <h3>📝 آرزوهای من</h3>
+    <textarea id="wishInput" placeholder="آرزوت رو بنویس..."></textarea>
+    <button id="addWishBtn">✨ اضافه کردن آرزو</button>
+    <div id="wishList"></div>
+  </div>
+</div>
+
+<div id="worldModal">
+  <div id="worldContent">
+    <button id="closeWorldBtn">✖</button>
+    <h3>🌍 کریسمس سراسر جهان</h3>
+    <p>
+      🎅 می‌خوای کریسمس رو از نزدیک ببینی؟<br>
+      وب‌کم زنده دهکده بابا نوئل در فنلاند رو توی تب جدید باز کن!
+    </p>
+    <a id="openWebcamBtn" href="https://www.youtube.com/@santaclausvillageofficial/streams" target="_blank" rel="noopener">
+      🎥 باز کردن وب‌کم زنده
+    </a>
+    <div id="worldNote">
+      🌟 وب‌کم ۲۴ ساعته از دهکده بابا نوئل (رووانیمی، فنلاند)
+    </div>
+  </div>
+</div>
+
+<audio id="song0" src="./m1.mp3"></audio>
+<audio id="song1" src="./m7.mp3"></audio>
+<audio id="song2" src="./m8.mp3"></audio>
+
+<audio id="sfxGift" src="./gift.mp3"></audio>
+<audio id="sfxBomb" src="./bomb.mp3"></audio>
+<audio id="sfxFlip" src="./flip.mp3"></audio>
+<audio id="sfxWin" src="./win.mp3"></audio>
+<audio id="sfxClick" src="./click.mp3"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+(function() {
+  'use strict';
+
+  const intro = document.getElementById('intro');
+  const video = document.getElementById('introVideo');
+  const unmuteBtn = document.getElementById('unmuteBtn');
+  const main = document.getElementById('main');
+  const lightsContainer = document.getElementById('lights');
+  const tree = document.getElementById('tree');
+  const santa = document.getElementById('santa');
+  const trackName = document.getElementById('trackName');
+  const prevBtn = document.getElementById('prevBtn');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  const sfxGift = document.getElementById('sfxGift');
+  const sfxBomb = document.getElementById('sfxBomb');
+  const sfxFlip = document.getElementById('sfxFlip');
+  const sfxWin = document.getElementById('sfxWin');
+  const sfxClick = document.getElementById('sfxClick');
+
+  function playSfx(audio) {
+    try {
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+    } catch (e) {}
+  }
+
+  const songs = [
+    document.getElementById('song0'),
+    document.getElementById('song1'),
+    document.getElementById('song2')
+  ];
+  const songNames = ['آهنگ ۱', 'آهنگ ۲', 'آهنگ ۳'];
+  let currentSongIndex = 0;
+  let isPlaying = false;
+  let musicStarted = false;
+
+  songs.forEach(s => { s.volume = 0.5; });
+
+  function updateTrackName() { trackName.textContent = songNames[currentSongIndex]; }
+
+  function playCurrentSong() {
+    if (musicStarted) return;
+    songs.forEach(s => s.pause());
+    songs[currentSongIndex].currentTime = 0;
+    songs[currentSongIndex].play().then(() => {
+      isPlaying = true; playPauseBtn.textContent = '⏸'; musicStarted = true;
+    }).catch(e => console.log("موسیقی پخش نشد:", e));
+    updateTrackName();
+  }
+
+  function nextSong() {
+    songs.forEach(s => s.pause());
+    currentSongIndex = (currentSongIndex + 1) % songs.length;
+    songs[currentSongIndex].currentTime = 0;
+    songs[currentSongIndex].play().catch(e => console.log(e));
+    isPlaying = true; playPauseBtn.textContent = '⏸'; updateTrackName();
+  }
+
+  function prevSong() {
+    songs.forEach(s => s.pause());
+    currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+    songs[currentSongIndex].currentTime = 0;
+    songs[currentSongIndex].play().catch(e => console.log(e));
+    isPlaying = true; playPauseBtn.textContent = '⏸'; updateTrackName();
+  }
+
+  songs.forEach(song => {
+    song.addEventListener('ended', function() {
+      currentSongIndex = (currentSongIndex + 1) % songs.length;
+      songs[currentSongIndex].currentTime = 0;
+      songs[currentSongIndex].play().catch(e => console.log(e));
+      updateTrackName();
+    });
+  });
+
+  playPauseBtn.addEventListener('click', () => {
+    if (isPlaying) { songs[currentSongIndex].pause(); isPlaying = false; playPauseBtn.textContent = '▶'; }
+    else { songs[currentSongIndex].play().catch(e => console.log(e)); isPlaying = true; playPauseBtn.textContent = '⏸'; musicStarted = true; }
+  });
+  nextBtn.addEventListener('click', nextSong);
+  prevBtn.addEventListener('click', prevSong);
+
+  function startMainSite() {
+    if (main.classList.contains('active')) return;
+    intro.classList.add('hidden');
+    main.classList.add('active');
+    playCurrentSong();
+    startSnow();
+  }
+  video.addEventListener('ended', startMainSite);
+
+  window.addEventListener('load', () => {
+    video.play().then(() => { unmuteBtn.style.display = 'block'; }).catch(e => {
+      document.body.addEventListener('click', function once() {
+        video.play(); unmuteBtn.style.display = 'block';
+        document.body.removeEventListener('click', once);
+      }, { once: true });
+    });
+  });
+
+  unmuteBtn.addEventListener('click', (e) => {
+    e.stopPropagation(); video.muted = false; video.volume = 1; unmuteBtn.style.display = 'none';
+  });
+
+  for (let i = 0; i < 20; i++) {
+    const light = document.createElement('div'); light.className = 'light';
+    lightsContainer.appendChild(light);
+  }
+
+  function startSnow() {
+    const snowflakes = ['❄', '❅', '❆', '•', '·'];
+    setInterval(() => {
+      const snowflake = document.createElement('div');
+      snowflake.className = 'snowflake';
+      snowflake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+      snowflake.style.left = Math.random() * 100 + 'vw';
+      snowflake.style.fontSize = (Math.random() * 20 + 10) + 'px';
+      snowflake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      snowflake.style.opacity = Math.random() * 0.5 + 0.5;
+      document.body.appendChild(snowflake);
+      setTimeout(() => snowflake.remove(), 10000);
+    }, 300);
+  }
+
+  function showStars(count) {
+    for (let i = 0; i < count; i++) {
+      const star = document.createElement('div');
+      star.textContent = '⭐';
+      star.style.position = 'fixed';
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.top = Math.random() * 100 + 'vh';
+      star.style.fontSize = (Math.random() * 30 + 20) + 'px';
+      star.style.zIndex = '999';
+      star.style.pointerEvents = 'none';
+      star.style.animation = 'starPop 1.5s ease-out forwards';
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 1500);
+    }
+  }
+
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes starPop {
+      0% { transform: scale(0) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+      100% { transform: scale(0) rotate(360deg); opacity: 0; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const cardBtn = document.getElementById('cardBtn');
+  const cardModal = document.getElementById('cardModal');
+  const closeCardBtn = document.getElementById('closeCardBtn');
+  const saveCardBtn = document.getElementById('saveCardBtn');
+  const cardTitle = document.getElementById('cardTitle');
+  const cardText = document.getElementById('cardText');
+
+  const cards = [
+    { title: "🎄 کریسمس مبارک 🎄", text: "امیدوارم این کریسمس پر از شادی، عشق و لحظات خوب باشه.\nآرزو می‌کنم سال جدید پر از خوشبختی برات باشه." },
+    { title: "🎅 بابا نوئل اومده!", text: "بابا نوئل با یه کیسه پر از آرزوهای خوب اومده.\nامیدوارم همه آرزوهات برآورده بشن." },
+    { title: "🌟 کریسمس، جشن نور", text: "کریسمس جشن امید، محبت و بخششه.\nامیدوارم این نور همیشه توی زندگیت روشن باشه." },
+    { title: "🎁 هدیه‌ی کریسمس", text: "بهترین هدیه‌ی کریسمس، کنار هم بودن با عزیزانه.\nامیدوارم این کریسمس رو با عزیزانت شاد باشی." },
+    { title: "⛄ زمستان شاد", text: "برف و سرما فقط یه بهونه‌ست برای گرمای دل‌ها.\nکریسمس مبارک!" },
+    { title: "🔔 زنگ‌های کریسمس", text: "زنگ‌های کریسمس خبر از روزهای خوب می‌دن.\nبه امید روزهای روشن و شاد." },
+    { title: "🍪 شیرینی کریسمس", text: "امیدوارم این کریسمس به اندازه شیرینی‌های کریسمس شیرین باشه!" },
+    { title: "⭐ ستاره‌ی بیت‌لحم", text: "ستاره‌ی بیت‌لحم راه رو به بهترین‌ها نشون داد.\nامیدوارم راه تو همیشه روشن باشه." }
+  ];
+
+  cardBtn.addEventListener('click', () => {
+    playSfx(sfxClick);
+    showStars(20);
+    const randomCard = cards[Math.floor(Math.random() * cards.length)];
+    cardTitle.innerText = randomCard.title;
+    cardText.innerText = randomCard.text;
+    cardModal.classList.add('active');
+  });
+
+  closeCardBtn.addEventListener('click', () => cardModal.classList.remove('active'));
+
+  saveCardBtn.addEventListener('click', () => {
+    html2canvas(document.getElementById('cardContent'), {
+      backgroundColor: '#fff0f5', scale: 2
+    }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = 'christmas-card.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  });
+
+  const wishBtn = document.getElementById('wishBtn');
+  wishBtn.addEventListener('click', () => {
+    playSfx(sfxClick);
+    showStars(40);
+    setTimeout(() => {
+      alert('🌟 آرزوت برآورده بشه! کریسمس مبارک 🌟');
+    }, 500);
+  });
+
+  const santaModal = document.getElementById('santaModal');
+  const santaText = document.getElementById('santaText');
+  const closeSantaBtn = document.getElementById('closeSantaBtn');
+
+  const santaMessages = [
+    "🎅 سلام! امیدوارم کریسمس شاد و پر از هدیه داشته باشی!",
+    "🎁 بابا نوئل می‌گه: امسال خیلی زرنگ بودی! آفرین!",
+    "⭐ کریسمس مبارک! آرزو می‌کنم همه آرزوهات برآورده بشن!",
+    "🔔 زنگ‌ها به صدا درمیان! کریسمس نزدیکه!",
+    "🎄 درخت کریسمس رو دیدی؟ امسال خیلی خوشگل شده!",
+    "🌟 نور کریسمس قلب‌ها رو گرم می‌کنه. امیدوارم قلبت همیشه گرم باشه!"
+  ];
+
+  santa.addEventListener('click', () => {
+    playSfx(sfxClick);
+    showStars(15);
+    santaText.innerText = santaMessages[Math.floor(Math.random() * santaMessages.length)];
+    santaModal.classList.add('active');
+  });
+
+  closeSantaBtn.addEventListener('click', () => santaModal.classList.remove('active'));
+
+  tree.addEventListener('click', () => {
+    playSfx(sfxClick);
+    showStars(15);
+    for (let i = 0; i < 50; i++) {
+      const snowflake = document.createElement('div');
+      snowflake.className = 'snowflake';
+      snowflake.textContent = '❄';
+      snowflake.style.left = Math.random() * 100 + 'vw';
+      snowflake.style.fontSize = (Math.random() * 25 + 15) + 'px';
+      snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      document.body.appendChild(snowflake);
+      setTimeout(() => snowflake.remove(), 5000);
+    }
+  });
+
+  const wishListBtn = document.getElementById('wishListBtn');
+  const wishModal = document.getElementById('wishModal');
+  const closeWishBtn = document.getElementById('closeWishBtn');
+  const wishInput = document.getElementById('wishInput');
+  const addWishBtn = document.getElementById('addWishBtn');
+  const wishList = document.getElementById('wishList');
+
+  let wishes = [];
+  try {
+    const saved = localStorage.getItem('christmasWishes');
+    if (saved) wishes = JSON.parse(saved);
+  } catch (e) { console.log("خطا:", e); }
+
+  function saveWishes() {
+    try { localStorage.setItem('christmasWishes', JSON.stringify(wishes)); } catch (e) {}
+  }
+
+  function renderWishes() {
+    wishList.innerHTML = '';
+    if (wishes.length === 0) {
+      const noWishes = document.createElement('div');
+      noWishes.id = 'noWishes';
+      noWishes.textContent = 'هنوز آرزویی اضافه نکردی. اولین آرزوت رو بنویس! ✨';
+      wishList.appendChild(noWishes);
+      return;
+    }
+    wishes.forEach((wish, index) => {
+      const item = document.createElement('div');
+      item.className = 'wish-item';
+      const text = document.createElement('div');
+      text.className = 'wish-text';
+      text.textContent = wish;
+      const deleteBtn = document.createElement('button');
+      deleteBtn.className = 'delete-wish';
+      deleteBtn.innerHTML = '🗑️';
+      deleteBtn.addEventListener('click', () => {
+        wishes.splice(index, 1); saveWishes(); renderWishes();
+      });
+      item.appendChild(text); item.appendChild(deleteBtn);
+      wishList.appendChild(item);
+    });
+  }
+
+  addWishBtn.addEventListener('click', () => {
+    const wishText = wishInput.value.trim();
+    if (!wishText) { alert('لطفاً یه آرزو بنویس! ✨'); return; }
+    playSfx(sfxClick);
+    wishes.push(wishText); saveWishes(); wishInput.value = ''; renderWishes();
+    showStars(15);
+  });
+
+  wishListBtn.addEventListener('click', () => {
+    playSfx(sfxClick);
+    showStars(20);
+    renderWishes();
+    wishModal.classList.add('active');
+    setTimeout(() => wishInput.focus(), 300);
+  });
+
+  closeWishBtn.addEventListener('click', () => wishModal.classList.remove('active'));
+  wishModal.addEventListener('click', (e) => { if (e.target === wishModal) wishModal.classList.remove('active'); });
+  wishInput.addEventListener('keydown', (e) => { if (e.ctrlKey && e.key === 'Enter') addWishBtn.click(); });
+
+  const worldBtn = document.getElementById('worldBtn');
+  const worldModal = document.getElementById('worldModal');
+  const closeWorldBtn = document.getElementById('closeWorldBtn');
+
+  worldBtn.addEventListener('click', () => {
+    playSfx(sfxClick);
+    showStars(20);
+    worldModal.classList.add('active');
+  });
+
+  closeWorldBtn.addEventListener('click', () => worldModal.classList.remove('active'));
+  worldModal.addEventListener('click', (e) => { if (e.target === worldModal) worldModal.classList.remove('active'); });
+
+  // ================= بازی‌ها =================
+  const gamesBtn = document.getElementById('gamesBtn');
+  const gamesPage = document.getElementById('gamesPage');
+  const closeGamesBtn = document.getElementById('closeGamesBtn');
+  const gamesMenu = document.getElementById('gamesMenu');
+  const gameContainer = document.getElementById('gameContainer');
+  const backToGamesBtn = document.getElementById('backToGamesBtn');
+  const gameTitle = document.getElementById('gameTitle');
+  const gameScore = document.getElementById('gameScore');
+  const gameLives = document.getElementById('gameLives');
+  const canvasContainer = document.getElementById('canvasContainer');
+  const gameCanvas = document.getElementById('gameCanvas');
+  const gameOverlay = document.getElementById('gameOverlay');
+  const gameOverText = document.getElementById('gameOverText');
+  const resultStats = document.getElementById('resultStats');
+  const restartGameBtn = document.getElementById('restartGameBtn');
+  const memoryBoard = document.getElementById('memoryBoard');
+
+  gamesBtn.addEventListener('click', () => {
+    playSfx(sfxClick);
+    showStars(20);
+    gamesPage.classList.add('active');
+  });
+
+  closeGamesBtn.addEventListener('click', () => {
+    gamesPage.classList.remove('active');
+  });
+
+  backToGamesBtn.addEventListener('click', () => {
+    playSfx(sfxClick);
+    gameContainer.classList.remove('active');
+    canvasContainer.style.display = 'none';
+    memoryBoard.classList.remove('active');
+    gamesMenu.style.display = 'flex';
+    cancelAnimationFrame(gameAnimationId);
+    gameCanvas.removeEventListener('mousemove', moveBasket);
+    gameCanvas.removeEventListener('touchmove', moveBasketTouch);
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  });
+
+  // ================= بازی ۱: جمع کردن هدیه‌ها =================
+  const ctx = gameCanvas.getContext('2d');
+  let gameAnimationId;
+  let giftScore = 0;
+  let giftCatches = 0;
+  let giftBombs = 0;
+  let giftMissed = 0;
+  let giftRunning = false;
+  let items = [];
+  let basket = { x: 0, y: 0, w: 120, h: 80 };
+  let lastTime = 0;
+  let timeLeft = 30;
+  let timerInterval = null;
+
+  function resizeCanvas() {
+    const w = canvasContainer.clientWidth || window.innerWidth;
+    const h = canvasContainer.clientHeight || window.innerHeight;
+    gameCanvas.width = w;
+    gameCanvas.height = h;
+    basket.y = h - 100;
+    if (basket.x === 0) basket.x = (w - basket.w) / 2;
+  }
+
+  window.addEventListener('resize', () => {
+    if (giftRunning) resizeCanvas();
+  });
+
+  document.getElementById('startGiftGame').addEventListener('click', () => {
+    playSfx(sfxClick);
+    showStars(15);
+    gamesMenu.style.display = 'none';
+    gameContainer.classList.add('active');
+    canvasContainer.style.display = 'block';
+    memoryBoard.classList.remove('active');
+    gameTitle.innerText = "🎁 جمع کردن هدیه‌ها";
+    gameOverlay.classList.add('hidden');
+    gameScore.innerText = "امتیاز: 0";
+    gameLives.innerText = "⏱️ 30";
+    giftScore = 0;
+    giftCatches = 0;
+    giftBombs = 0;
+    giftMissed = 0;
+    timeLeft = 30;
+    items = [];
+    basket.x = 0;
+    giftRunning = true;
+
+    requestAnimationFrame(() => {
+      resizeCanvas();
+      lastTime = performance.now();
+      gameAnimationId = requestAnimationFrame(updateGiftGame);
+    });
+
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      gameLives.innerText = "⏱️ " + timeLeft;
+      if (timeLeft <= 0) endGiftGame();
+    }, 1000);
+  });
+
+  function moveBasket(e) {
+    if (!giftRunning) return;
+    const rect = gameCanvas.getBoundingClientRect();
+    let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    let relX = clientX - rect.left;
+    relX = relX * (gameCanvas.width / rect.width);
+    basket.x = relX - basket.w / 2;
+    if (basket.x < 0) basket.x = 0;
+    if (basket.x + basket.w > gameCanvas.width) basket.x = gameCanvas.width - basket.w;
+  }
+  function moveBasketTouch(e) { e.preventDefault(); moveBasket(e); }
+
+  gameCanvas.addEventListener('mousemove', moveBasket);
+  gameCanvas.addEventListener('touchmove', moveBasketTouch, {passive: false});
+
+  function spawnGift() {
+    const isBomb = Math.random() < 0.2;
+    const x = Math.random() * (gameCanvas.width - 40);
+    const speed = 4 + Math.random() * 3 + (giftCatches * 0.1) + ((30 - timeLeft) * 0.15);
+    items.push({
+      x: x, y: -40, w: 40, h: 40,
+      speed: speed,
+      type: isBomb ? 'bomb' : 'gift'
+    });
+  }
+
+  function drawGift(x, y, w, h) {
+    ctx.save();
+    ctx.translate(x + w/2, y + h/2);
+    ctx.fillStyle = '#e74c3c';
+    ctx.fillRect(-w/2, -h/2, w, h);
+    ctx.fillStyle = '#27ae60';
+    ctx.fillRect(-3, -h/2, 6, h);
+    ctx.fillRect(-w/2, -3, w, 6);
+    ctx.beginPath();
+    ctx.fillStyle = '#27ae60';
+    ctx.arc(0, -h/2, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBomb(x, y, w, h) {
+    ctx.save();
+    ctx.translate(x + w/2, y + h/2);
+    ctx.beginPath();
+    ctx.fillStyle = '#333';
+    ctx.arc(0, 0, w/2 - 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.strokeStyle = '#e67e22';
+    ctx.lineWidth = 3;
+    ctx.moveTo(0, -w/2 + 5);
+    ctx.lineTo(5, -w/2 - 10);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBasket(x, y, w, h) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.beginPath();
+    ctx.fillStyle = '#8e44ad';
+    ctx.roundRect(0, 0, w, h, [10, 10, 20, 20]);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.strokeStyle = '#ffd700';
+    ctx.lineWidth = 5;
+    ctx.roundRect(0, 0, w, h, [10, 10, 20, 20]);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function updateGiftGame(time) {
+    if (!giftRunning) return;
+    const dt = (time - lastTime) / 1000;
+    lastTime = time;
+    if (Math.random() < 0.05) spawnGift();
+    ctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+    drawBasket(basket.x, basket.y, basket.w, basket.h);
+    for (let i = items.length - 1; i >= 0; i--) {
+      let item = items[i];
+      item.y += item.speed;
+      if (item.type === 'gift') drawGift(item.x, item.y, item.w, item.h);
+      else drawBomb(item.x, item.y, item.w, item.h);
+      if (item.y + item.h > basket.y && item.y < basket.y + basket.h &&
+          item.x + item.w > basket.x && item.x < basket.x + basket.w) {
+        if (item.type === 'gift') {
+          giftScore += 10;
+          giftCatches++;
+          gameScore.innerText = "امتیاز: " + giftScore;
+          playSfx(sfxGift);
+        } else {
+          giftBombs++;
+          giftScore -= 5;
+          if (giftScore < 0) giftScore = 0;
+          gameScore.innerText = "امتیاز: " + giftScore;
+          playSfx(sfxBomb);
+        }
+        items.splice(i, 1);
+      } 
+      else if (item.y > gameCanvas.height) {
+        if (item.type === 'gift') giftMissed++;
+        items.splice(i, 1);
+      }
+    }
+    if (giftRunning) gameAnimationId = requestAnimationFrame(updateGiftGame);
+  }
+
+  function endGiftGame() {
+    giftRunning = false;
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    gameOverlay.classList.remove('hidden');
+    gameOverText.innerText = "⏱️ زمان تموم شد!";
+    const finalScore = giftCatches * 10 - giftBombs * 5;
+    resultStats.innerHTML = `
+      <div style="font-size: 22px; margin-bottom: 15px; color: #ffd700;">آفرین! تو توی ۳۰ ثانیه:</div>
+      <div class="stat-row"><span class="label">🎁 هدیه جمع کردی:</span><span class="value good">${giftCatches}</span></div>
+      <div class="stat-row"><span class="label">💣 بمب خوردی:</span><span class="value bad">${giftBombs}</span></div>
+      <div class="stat-row"><span class="label">💨 هدیه از دست دادی:</span><span class="value">${giftMissed}</span></div>
+      <div class="stat-row" style="border-top: 1px solid #555; margin-top: 10px; padding-top: 10px;">
+        <span class="label">🏆 امتیاز نهایی:</span>
+        <span class="value good" style="font-size: 26px;">${finalScore}</span>
+      </div>
+    `;
+    if (finalScore >= 50) playSfx(sfxWin);
+  }
+
+  restartGameBtn.addEventListener('click', () => {
+    playSfx(sfxClick);
+    gameOverlay.classList.add('hidden');
+    giftScore = 0; giftCatches = 0; giftBombs = 0; giftMissed = 0; timeLeft = 30;
+    items = [];
+    basket.x = (gameCanvas.width - basket.w) / 2;
+    gameScore.innerText = "امتیاز: 0";
+    gameLives.innerText = "⏱️ 30";
+    giftRunning = true;
+    lastTime = performance.now();
+    gameAnimationId = requestAnimationFrame(updateGiftGame);
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      gameLives.innerText = "⏱️ " + timeLeft;
+      if (timeLeft <= 0) endGiftGame();
+    }, 1000);
+  });
+
+  // ================= بازی ۲: حافظه‌ی کریسمس =================
+  const memoryIcons = ['🎄', '🎅', '⛄', '🔔', '🎁', '⭐', '🍪', '🦌'];
+  let memoryFlipped = [];
+  let memoryMatched = 0;
+  let memoryLock = false;
+
+  document.getElementById('startMemoryGame').addEventListener('click', () => {
+    playSfx(sfxClick);
+    showStars(15);
+    gamesMenu.style.display = 'none';
+    gameContainer.classList.add('active');
+    canvasContainer.style.display = 'none';
+    memoryBoard.classList.add('active');
+    gameTitle.innerText = "🧠 حافظه‌ی کریسمس";
+    gameScore.innerText = "جفت‌ها: 0 / 8";
+    gameLives.innerText = "";
+    initMemoryGame();
+  });
+
+  function initMemoryGame() {
+    memoryBoard.innerHTML = '';
+    memoryFlipped = [];
+    memoryMatched = 0;
+    memoryLock = false;
+    let deck = [...memoryIcons, ...memoryIcons];
+    deck.sort(() => Math.random() - 0.5);
+    deck.forEach((icon, index) => {
+      const card = document.createElement('div');
+      card.className = 'memory-card';
+      card.dataset.icon = icon;
+      card.dataset.index = index;
+      const front = document.createElement('span');
+      front.className = 'front';
+      front.innerText = icon;
+      const back = document.createElement('span');
+      back.className = 'back';
+      back.innerText = '❓';
+      card.appendChild(front);
+      card.appendChild(back);
+      card.addEventListener('click', () => flipCard(card));
+      memoryBoard.appendChild(card);
+    });
+  }
+
+  function flipCard(card) {
+    if (memoryLock) return;
+    if (card.classList.contains('flipped') || card.classList.contains('matched')) return;
+    playSfx(sfxFlip);
+    card.classList.add('flipped');
+    memoryFlipped.push(card);
+    if (memoryFlipped.length === 2) {
+      memoryLock = true;
+      const [c1, c2] = memoryFlipped;
+      if (c1.dataset.icon === c2.dataset.icon) {
+        setTimeout(() => {
+          c1.classList.add('matched'); c2.classList.add('matched');
+          memoryFlipped = [];
+          memoryLock = false;
+          memoryMatched++;
+          gameScore.innerText = `جفت‌ها: ${memoryMatched} / 8`;
+          playSfx(sfxGift);
+          if (memoryMatched === 8) {
+            playSfx(sfxWin);
+            setTimeout(() => {
+              alert("آفرین! همه جفت‌ها رو پیدا کردی! 🎉");
+              backToGamesBtn.click();
+            }, 500);
+          }
+        }, 500);
+      } else {
+        setTimeout(() => {
+          c1.classList.remove('flipped'); c2.classList.remove('flipped');
+          memoryFlipped = [];
+          memoryLock = false;
+        }, 1000);
+      }
+    }
+  }
+
+})();
+</script>
+</body>
+</html>
